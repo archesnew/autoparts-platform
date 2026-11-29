@@ -15,6 +15,7 @@ const cspDirectives = [
 ].join("; ");
 
 const nextConfig = {
+  poweredByHeader: false,
   async headers() {
     const baseHeaders = [
       { key: "Content-Security-Policy", value: cspDirectives },

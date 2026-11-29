@@ -4,13 +4,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "О компании — ZAPTUT.PRO",
   description: "О платформе агрегации автозапчастей ZAPTUT.PRO. Поставки из России, Беларуси и Польши.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <LegalPageLayout
       title="О платформе ZAPTUT.PRO"
-      subtitle="Единая цифровая экосистема поиска, подбора и поставки автокомпонентов"
+      subtitle="Агрегатор поиска, подбора и поставки автозапчастей"
       isDraftDocument={false}
     >
       <section className="space-y-4">
@@ -26,7 +27,7 @@ export default function AboutPage() {
         <ul className="list-disc pl-5 space-y-2">
           <li><strong>Россия:</strong> партнёрские федеральные склады, контрактные узлы, оперативная экспресс-доставка.</li>
           <li><strong>Беларусь:</strong> доступ к складам и разборкам Минска и приграничных хабов.</li>
-          <li><strong>Польша / Allegro B2B:</strong> прямая интеграция с крупнейшими европейскими площадками контрактных запчастей с таможенной очисткой и логистикой под ключ.</li>
+          <li><strong>Польша / Allegro B2B:</strong> прямая интеграция с крупнейшими европейскими площадками контрактных запчастей с таможенным оформлением и логистикой.</li>
         </ul>
 
         <h2 className="mt-8 text-base font-bold uppercase text-[#f1f0eb]">3. Принципы ценообразования</h2>

@@ -13,7 +13,7 @@ export function LegalPageLayout({
   title,
   subtitle,
   updatedAt = "Ноябрь 2026",
-  isDraftDocument = true,
+  isDraftDocument = false,
   children,
 }: LegalPageLayoutProps) {
   return (
@@ -36,12 +36,11 @@ export function LegalPageLayout({
         {/* Draft Notice if document */}
         {isDraftDocument && (
           <div className="mb-8 border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-6 text-amber-200">
-            <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-amber-400">
-              <span>⚠️</span>
-              <span>Проект документа (для согласования)</span>
+            <div className="font-bold uppercase tracking-wider text-amber-400">
+              Проект документа (для согласования)
             </div>
             <p className="mt-1">
-              Данный текст подготовлен как юридический шаблон для коммерческого запуска ZAPTUT.PRO. Значения в квадратных скобках (<code>[Реквизиты]</code>, <code>[Адрес]</code>, <code>[ОГРН]</code>) подлежат финальной проверке владельцем платформы и профильным юристом перед подписанием.
+              Текст подготовлен для согласования перед коммерческим запуском. Проверьте реквизиты оператора перед публикацией.
             </p>
           </div>
         )}
@@ -64,8 +63,7 @@ export function LegalPageLayout({
           {children}
         </article>
 
-        {/* Quick Footer Links */}
-        <div className="mt-16 border-t border-[#383e41] pt-8">
+        <footer className="mt-16 border-t border-[#383e41] pt-8">
           <p className="text-[10px] font-bold uppercase tracking-wider text-[#888b8d]">
             Правовая и справочная информация
           </p>
@@ -79,7 +77,7 @@ export function LegalPageLayout({
             <Link href="/terms" className="hover:text-[#ff6428]">Условия использования</Link>
             <Link href="/consent" className="hover:text-[#ff6428]">Согласие на обработку данных</Link>
           </div>
-        </div>
+        </footer>
       </div>
     </main>
   );

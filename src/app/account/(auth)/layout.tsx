@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/brand-logo";
+
+export const metadata: Metadata = {
+  title: "Кабинет покупателя — ZAPTUT.PRO",
+  robots: { index: false, follow: true },
+};
 
 export default function CustomerAuthLayout({ children }: { children: ReactNode }) {
   return (

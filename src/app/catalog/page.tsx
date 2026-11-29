@@ -740,17 +740,19 @@ function CatalogContent() {
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <input
                   type="number"
+                  aria-label="Цена от, рублей"
                   placeholder="от"
                   value={filters.minPrice}
                   onChange={(e) => setFilter("minPrice", e.target.value)}
-                  className="w-full border border-[#414749] bg-[#17191b] px-2.5 py-2 text-xs font-semibold text-[#f1f0eb] outline-none focus:border-[#ff6428]"
+                  className="w-full border border-[#414749] bg-[#17191b] px-2.5 py-2 text-xs font-semibold tabular-nums text-[#f1f0eb] outline-none focus:border-[#ff6428]"
                 />
                 <input
                   type="number"
+                  aria-label="Цена до, рублей"
                   placeholder="до"
                   value={filters.maxPrice}
                   onChange={(e) => setFilter("maxPrice", e.target.value)}
-                  className="w-full border border-[#414749] bg-[#17191b] px-2.5 py-2 text-xs font-semibold text-[#f1f0eb] outline-none focus:border-[#ff6428]"
+                  className="w-full border border-[#414749] bg-[#17191b] px-2.5 py-2 text-xs font-semibold tabular-nums text-[#f1f0eb] outline-none focus:border-[#ff6428]"
                 />
               </div>
             </div>

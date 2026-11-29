@@ -2,6 +2,28 @@
 
 Для каждой задачи добавляй запись с датой, формулировкой задачи, изученными и изменёнными файлами, решениями, результатами проверок, оставшимися проблемами и статусом.
 
+## 2026-11-29 — ZAPTUT.PRO — TOTAL AUDIT (UX/UI/SEO/GEO/SECURITY) & ANTI-SLOP CLEANUP (DONE)
+
+- **Задача:**
+  1. Провести комплексный аудит production-сборки (`next start`, 14 публичных маршрутов × Desktop `1440×900` + Mobile `390×844` в Chrome CDP, HTTP-заголовки, SSR HTML, API-зонды, WCAG).
+  2. Прогнать проект через `anti-slop-audit` и `humanizer`, устранить ИИ-штампы в коде/текстах и критические найденные дефекты.
+
+- **Изученные и изменённые файлы:**
+  - `src/app/not-found.tsx`: создана кастомная тёмная страница 404 в фирменном стиле `#17191b` / `#ff6428` на русском языке с навигацией в `/catalog` и `/`.
+  - `src/components/layout/legal-page-layout.tsx`: `isDraftDocument` переведён в `false` по умолчанию (убрана плашка шаблона с `[ОГРН]`), удалён эмодзи `⚠️`, нижняя панель переведена в семантический `<footer>`.
+  - `src/app/layout.tsx`, `src/app/catalog/layout.tsx`, `src/app/account/(auth)/layout.tsx`, `public/llms.txt`: убран наследуемый `canonical: "/"` из корневого `layout.tsx`, добавлены корректные `canonical`, `openGraph.images`, `twitter` card, JSON-LD (`Organization` + `WebSite` с `SearchAction`), `noindex` на auth-страницах `/account/*` и `/llms.txt` для GEO.
+  - `src/components/ui/cookie-consent-banner.tsx`: компактная вёрстка для мобильных устройств (`grid-cols-2`), исключающая перекрытие главного CTA.
+  - `next.config.mjs`: добавлен `poweredByHeader: false` (скрыт заголовок `X-Powered-By: Next.js`).
+  - `src/app/about/page.tsx`, `src/app/payment-info/page.tsx`: удалены ИИ-штампы («единая цифровая экосистема», «под ключ», «мгновенное перечисление»), добавлены `canonical`.
+  - `src/components/garage/zaptut-garage-card.tsx`, `src/components/admin/request-workspace.tsx`, `src/components/admin/supplier-registry.tsx`: удалены декоративные эмодзи (`🔍`, `📦`, `⚠️`).
+  - `src/app/catalog/page.tsx`, `src/components/auth/login-form.tsx`: добавлены `aria-label` для полей цены и пароля, включён `tabular-nums` для числовых полей фильтра цен.
+
+- **Результаты проверок:**
+  - `node node_modules/typescript/bin/tsc --noEmit`: 0 ошибок.
+  - `npm run lint`: 0 ошибок.
+  - `npm run build`: успешно собраны 73 маршрута (`exit 0`).
+  - Статус: **`DONE`**.
+
 ## 2026-11-16 — ZAPTUT.PRO — ВНЕДРЕНИЕ ТЕХНИЧЕСКИХ ТРЕБОВАНИЙ 152-ФЗ И РОСКОМНАДЗОРА (DONE)
 
 - **Задача:**

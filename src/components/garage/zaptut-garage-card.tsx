@@ -193,7 +193,7 @@ export function ZaptutGarageCard({
           href={`/catalog?${catalogQuery}`}
           className="inline-flex items-center gap-1.5 bg-[#ff6428] px-4 py-2 text-xs font-black uppercase tracking-wider text-[#17191b] transition hover:bg-[#ff8050]"
         >
-          🔍 Подобрать запчасти
+          Подобрать запчасти
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">

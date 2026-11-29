@@ -66,6 +66,7 @@ export function LoginForm() {
               </div>
               <input
                 name="password"
+                aria-label="Пароль"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 required

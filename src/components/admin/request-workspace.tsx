@@ -431,7 +431,7 @@ export function RequestWorkspace({ request, suppliers, quotes, tasks, config, ov
                       onClick={onCreateOrder}
                       className="min-h-9 w-full border border-[#ff6428] bg-[#ff6428] px-3 text-[10px] font-extrabold uppercase tracking-wider text-[#17191b] shadow-md transition hover:bg-[#ff8050]"
                     >
-                      📦 Оформить заказ в один клик
+                      Оформить заказ в один клик
                     </button>
                     <p className="mt-1 text-[9px] text-[#ff986f]">
                       Создаёт заказ в PostgreSQL из согласованного предложения и переходит к доставке.

@@ -394,7 +394,7 @@ export function SupplierRegistry({
                   </p>
                   {supplier.isPriceStale && (
                     <p className="mt-1 inline-block border border-amber-600/60 bg-amber-950/20 px-2 py-0.5 text-[10px] font-bold text-amber-400">
-                      ⚠️ Прайс не обновлялся &gt;7 дней
+                      Прайс не обновлялся &gt;7 дней
                     </p>
                   )}
                 </div>

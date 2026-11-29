@@ -9,7 +9,14 @@
   - Для валютной закупки сначала рассчитывается RUB-эквивалент рублёвого минимума по зафиксированному курсу.
   - Значения 34%, 38% и минимум 3000 RUB ошибочны и устранены.
 
-- **Текущая задача (2026-11-16, DONE):** ZAPTUT.PRO — ВНЕДРЕНИЕ ТЕХНИЧЕСКИХ ТРЕБОВАНИЙ 152-ФЗ И РОСКОМНАДЗОРА:
+- **Текущая задача (2026-11-29, DONE):** ZAPTUT.PRO — TOTAL AUDIT (UX/UI/SEO/GEO/SECURITY) & ANTI-SLOP CLEANUP:
+  - Проведён тотальный аудит на production-сборке (`next start`, 14 маршрутов × Desktop/Mobile Chrome CDP, HTTP-заголовки, SSR HTML, API-зонды, WCAG) и зачистка ИИ-штампов (`anti-slop` / `humanizer`).
+  - Создана тёмная страница `src/app/not-found.tsx`, исправлен критический баг с наследованием `canonical: "/"` на все страницы, добавлены JSON-LD (`Organization` + `WebSite`), `openGraph.images`, `twitter` card, `public/llms.txt` (GEO) и `noindex` для `/account/login` и `/account/register`.
+  - В `LegalPageLayout` отключена дефолтная плашка черновика и добавлен семантический `<footer>`; Cookie-баннер сделан компактным на мобильных; в `next.config.mjs` отключён `X-Powered-By`; убраны декоративные эмодзи и маркетинговые ИИ-клише; добавлены `aria-label` и `tabular-nums`.
+  - Проверено после правок: `tsc --noEmit` (0), `npm run lint` (0), `npm run build` (73 маршрута, exit 0).
+  - Открытый бэклог: SSR-выборка для `/catalog`, динамические карточки в `sitemap.ts`, бургер-меню на мобильном `/catalog`, устранение гостевого `401` на `/api/customer/profile`, увеличение тач-таргетов вкладок поиска, проверка `/api/health` (Neon cold start/env) и перенос БД в РФ к prod-запуску.
+
+- **Предыдущая задача (2026-11-16, DONE):** ZAPTUT.PRO — ВНЕДРЕНИЕ ТЕХНИЧЕСКИХ ТРЕБОВАНИЙ 152-ФЗ И РОСКОМНАДЗОРА:
   - Реализован комплекс технических и интерфейсных доработок:
     1. Кликабельные ссылки на `/consent`, `/privacy-policy` и `/terms` размещены во всех точках захвата данных (форма авторизации по телефону `phone-auth-form.tsx`, модалка быстрого подбора детали в каталоге `catalog/page.tsx`, шторка корзины `catalog-cart-drawer.tsx`, подвал каталога).
     2. Разработан и внедрен компонент `CookieConsentBanner` (`src/components/ui/cookie-consent-banner.tsx`) в корневой макет `src/app/layout.tsx` с сохранением выбора пользователя в `localStorage` (`zaptut_cookie_consent_v1`).
